@@ -1,17 +1,17 @@
-# beau-finopsorg design system (bf), v1.3
+# bf design system (bf), v1.3
 
 [![bf v1.3](https://img.shields.io/badge/bf-v1.3-c5f24a?labelColor=0a0a0b)](README.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
-[![Last commit](https://img.shields.io/github/last-commit/beau-finopsorg/bf-design-system)](https://github.com/beau-finopsorg/bf-design-system/commits/main)
-[![Open issues](https://img.shields.io/github/issues/beau-finopsorg/bf-design-system)](https://github.com/beau-finopsorg/bf-design-system/issues)
+[![Last commit](https://img.shields.io/github/last-commit/bnelford/bf-design-system)](https://github.com/bnelford/bf-design-system/commits/main)
+[![Open issues](https://img.shields.io/github/issues/bnelford/bf-design-system)](https://github.com/bnelford/bf-design-system/issues)
 
-This is the visual system for public pages in the `beau-finopsorg` GitHub repos. Hand this file to any agent or contributor who builds or restyles one of those pages. If this file and `bf.css` disagree, `bf.css` wins.
+This is the visual system for public pages in the FOCUS community repos under `bnelford`. Hand this file to any agent or contributor who builds or restyles one of those pages. If this file and `bf.css` disagree, `bf.css` wins.
 
 This repo is the source of truth. Change the system here, then copy the files into each page's repo.
 
-- Live template: https://beau-finopsorg.github.io/bf-design-system/
-- Source: https://github.com/beau-finopsorg/bf-design-system
+- Live template: https://bnelford.github.io/bf-design-system/
+- Source: https://github.com/bnelford/bf-design-system
 
 | File | What it is |
 |---|---|
@@ -22,12 +22,12 @@ This repo is the source of truth. Change the system here, then copy the files in
 | `tool.html` | Tool-page template (v1.1): toolbar, filters, segmented buttons, dense tables, status cells, drawer, and categorical marks. |
 | `assets/` | Sample screenshots used by the template. Replace them with your own. |
 
-Reference implementation: the focus-tools homepage, https://beau-finopsorg.github.io/focus-tools/.
+Reference implementation: the focus-tools homepage, https://bnelford.github.io/focus-tools/.
 
 ## 1. Rules that are not optional
 
 1. **Unofficial notice on every page.** Put a `.bf-notice` bar before the nav, and repeat the statement in the footer. Use this text, adjusted only for the project name:
-   > **Unofficial community project.** A personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. If a tool and the specification disagree, the specification is right.
+   > **Unofficial community project.** A personal and community project by Beau Nelford. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. If a tool and the specification disagree, the specification is right.
 2. **No official branding.** Do not use the FOCUS, FinOps Foundation, or Linux Foundation logos, marks, or trademark symbols, and do not imitate their palettes. In particular, avoid FOCUS purple `#BD3BFD`, blue `#0080AF`, orange `#FF6B00`, green `#00C693`, yellow `#FFB700`, and slate `#2B3F50` as brand colors. The bf palette is graphite, paper, and signal lime. Names such as "FOCUS" may appear in text when they describe what a tool does.
 3. **Real imagery only.** Images are screenshots of the actual tools, cropped to remove third-party logos. No stock photos, no AI-generated art presented as product, no fake UI.
 4. **Accurate claims.** Every number on a page (versions, column counts, dates) must be checked against its source before publishing.
@@ -38,7 +38,7 @@ Reference implementation: the focus-tools homepage, https://beau-finopsorg.githu
 
 Copy `bf.css` and `bf.js` into the page's repo (for example `design/`), then start from a copy of `index.html`. Copy the files rather than linking to them here, so one change can't break every page at once. Keep the version comment at the top of each file.
 
-An agent working in another repo can get everything with `git clone https://github.com/beau-finopsorg/bf-design-system`, or by reading this README and the files from the links above.
+An agent working in another repo can get everything with `git clone https://github.com/bnelford/bf-design-system`, or by reading this README and the files from the links above.
 
 Every page's `<head>` needs these three lines, in this order:
 
@@ -179,7 +179,7 @@ The nav is opaque dark chrome on every page, including pages whose `<body>` or f
 - **760 px and under:** only `li.bf-keep` links show. If they don't fit, they scroll sideways, and bf.js adds `.is-overflowing`, which fades the right edge. There is no fade when they fit.
 - **480 px and under:** only the first `li.bf-keep` shows, and it is never clipped. Put the one link a phone visitor needs first, usually the repo or the main tool, and mark later links `bf-keep` only if they should show between 481 and 760 px.
 
-**Suite nav (v1.2):** for sites that are sections of one larger site, such as the FOCUS community sites at https://beau-finopsorg.github.io/. Add `.bf-nav--suite` to the header. Its links are the sections, and `aria-current` marks the one you are in: `"page"` on the section's home, `"true"` inside it. The wordmark names the whole site and links to its root; put any words that can drop on narrow screens in `span.bf-wordmark__more` inside `.bf-wordmark__name`. Follow the header with a `nav.bf-subnav` for the section's own pages:
+**Suite nav (v1.2):** for sites that are sections of one larger site, such as the FOCUS community sites at https://bnelford.github.io/focus/. Add `.bf-nav--suite` to the header. Its links are the sections, and `aria-current` marks the one you are in: `"page"` on the section's home, `"true"` inside it. The wordmark names the whole site and links to its root; put any words that can drop on narrow screens in `span.bf-wordmark__more` inside `.bf-wordmark__name`. Follow the header with a `nav.bf-subnav` for the section's own pages:
 
 ```html
 <nav class="bf-subnav" aria-label="Tools">
@@ -194,7 +194,7 @@ The nav is opaque dark chrome on every page, including pages whose `<body>` or f
 - The subnav is not sticky, so sticky offsets still use `--bf-nav-h`. Breadcrumbs inside a suite start at the site root, not the section.
 - Under 760 px, every suite link stays visible and the list scrolls sideways (the `bf-keep` rule does not apply), and bf.js scrolls the current link into view. The subnav does the same; under 480 px its aside is hidden.
 - To group related pages (v1.3), add a `details.bf-subnav__menu` after the list: `<details class="bf-subnav__menu"><summary>Labs</summary><ul class="bf-subnav__panel"><li><a href="...">...</a></li></ul></details>`. It sits outside `.bf-subnav__links` so the scrolling list cannot clip its panel. Give the summary `aria-current="true"` when the current page is inside. bf.js closes it on Escape, an outside click, or when another menu opens.
-- In the FOCUS community sites, `beau-finopsorg.github.io/scripts/sync_chrome.py` writes this markup; don't edit it by hand there.
+- In the FOCUS community sites, `focus/scripts/sync_chrome.py` writes this markup; don't edit it by hand there.
 
 ## 6. Doc layer (v1.1)
 

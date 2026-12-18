@@ -1,6 +1,6 @@
 # Contributing
 
-bf is the design system for the public beau-finopsorg pages. See [DISCLAIMER.md](DISCLAIMER.md) and the rules in [README.md](README.md).
+bf is the design system for the public FOCUS community pages. See [DISCLAIMER.md](DISCLAIMER.md) and the rules in [README.md](README.md).
 
 ## Pull requests
 
